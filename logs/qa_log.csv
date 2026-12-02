@@ -247,3 +247,15 @@ qa_id,run_id,checked_at_utc,check_name,status,severity,file,details
 20261130T171641Z_46468603507_validate-010,20261130T171641Z_46468603507_validate,2026-11-30T17:16:41Z,classifications,PASS,info,,15029 rule classifications have valid evidence
 20261130T171641Z_46468603507_validate-011,20261130T171641Z_46468603507_validate,2026-11-30T17:16:41Z,genai,PASS,info,,0 GenAI records checked
 20261130T171641Z_46468603507_validate-012,20261130T171641Z_46468603507_validate,2026-11-30T17:16:41Z,append_only,PASS,info,,append-only areas unchanged since HEAD (and vault unchanged since its last commit)
+20261202T001145Z_46774562978_validate-001,20261202T001145Z_46774562978_validate,2026-12-02T00:11:45Z,config,PASS,info,,all config files parse; enabled sources documented
+20261202T001145Z_46774562978_validate-002,20261202T001145Z_46774562978_validate,2026-12-02T00:11:45Z,providers,PASS,info,,41 providers valid
+20261202T001145Z_46774562978_validate-003,20261202T001145Z_46774562978_validate,2026-12-02T00:11:45Z,log_headers,PASS,info,,log headers correct
+20261202T001145Z_46774562978_validate-004,20261202T001145Z_46774562978_validate,2026-12-02T00:11:45Z,change_log,PASS,info,,every current artefact version is logged
+20261202T001145Z_46774562978_validate-005,20261202T001145Z_46774562978_validate,2026-12-02T00:11:45Z,version_drift,PASS,info,,no unversioned changes detected
+20261202T001145Z_46774562978_validate-006,20261202T001145Z_46774562978_validate,2026-12-02T00:11:45Z,observations,PASS,info,,17002 raw observations valid
+20261202T001145Z_46774562978_validate-007,20261202T001145Z_46774562978_validate,2026-12-02T00:11:45Z,storage,PASS,info,,observations use 38.6 MB
+20261202T001145Z_46774562978_validate-008,20261202T001145Z_46774562978_validate,2026-12-02T00:11:45Z,probes,PASS,info,,91 search probe records valid
+20261202T001145Z_46774562978_validate-009,20261202T001145Z_46774562978_validate,2026-12-02T00:11:45Z,normalized,PASS,info,,16961 normalised records valid
+20261202T001145Z_46774562978_validate-010,20261202T001145Z_46774562978_validate,2026-12-02T00:11:45Z,classifications,PASS,info,,16300 rule classifications have valid evidence
+20261202T001145Z_46774562978_validate-011,20261202T001145Z_46774562978_validate,2026-12-02T00:11:45Z,genai,PASS,info,,0 GenAI records checked
+20261202T001145Z_46774562978_validate-012,20261202T001145Z_46774562978_validate,2026-12-02T00:11:45Z,append_only,PASS,info,,append-only areas unchanged since HEAD (and vault unchanged since its last commit)
