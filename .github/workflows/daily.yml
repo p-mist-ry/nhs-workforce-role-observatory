@@ -18,7 +18,11 @@ name: Daily observatory run
 on:
   schedule:
     - cron: "17 5 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      fulltext_minutes:
+        description: "Minutes to spend reading full adverts"
+        default: "180"
   push:
     branches: [main]
     paths:
@@ -32,8 +36,9 @@ on:
 permissions:
   contents: write
 
+# Checks after an edit do not have to wait for a long daily run.
 concurrency:
-  group: observatory
+  group: observatory-${{ github.event_name == 'push' && 'check' || 'daily' }}
   cancel-in-progress: false
 
 jobs:
@@ -62,7 +67,7 @@ jobs:
   daily:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     env:
       OBSERVATORY_VAULT: ${{ github.workspace }}/vault
     steps:
@@ -108,6 +113,28 @@ jobs:
         continue-on-error: true
         run: python scripts/probe_feed_search.py
 
+      # Saved early, so the day's feed is safe if the long step below fails.
+      - name: Save the feed to the private vault
+        working-directory: vault
+        run: |
+          git config user.name "observatory-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for p in observations probes fulltext derived/genai_runs; do
+            if [ -e "$p" ]; then git add "$p"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "Nothing new for the vault."
+            exit 0
+          fi
+          git commit -q -m "Daily run ${{ github.run_id }}"
+          git push -q
+
+      - name: Read full adverts
+        continue-on-error: true
+        env:
+          FULLTEXT_MAX_MINUTES: ${{ inputs.fulltext_minutes }}
+        run: python scripts/collect_fulltext.py
+
       - name: Normalise
         run: python scripts/normalize.py
       - name: Deduplicate
@@ -137,7 +164,7 @@ jobs:
         run: |
           git config user.name "observatory-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for p in observations probes derived/genai_runs; do
+          for p in observations probes fulltext derived/genai_runs; do
             if [ -e "$p" ]; then git add "$p"; fi
           done
           if git diff --cached --quiet; then
