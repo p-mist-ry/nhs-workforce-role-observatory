@@ -11,6 +11,7 @@ Checks
   version_drift     an artefact's content changed but its version did not
   observations      raw observation schema, unique ids, no e-mail addresses
   probes            NHS Jobs search probe records are complete
+  fulltext          advert pages complete, redacted, and private-vault only
   storage           warns when stored observations grow large
   normalized        nation values, no empty strings, regex values have evidence
   classifications   evidence offsets match the text; no title-only labels
@@ -219,6 +220,33 @@ def check_probes():
     summarise("probes", problems, f"{n} search probe records valid")
 
 
+def check_fulltext():
+    problems, ids, n = [], set(), 0
+    need = ["schema", "observation_id", "run_id", "source_id", "source_record_id", "observed_date",
+            "request_url", "content_sha256_original", "page_status", "sections", "facts", "acknowledgement"]
+    size = 0
+    for f in common.iter_files(common.FULLTEXT, "*.jsonl.gz"):
+        rel = rel_path(f)
+        size += f.stat().st_size
+        for rec in common.read_jsonl(f):
+            n += 1
+            oid = rec.get("observation_id")
+            miss = [k for k in need if k not in rec]
+            if miss:
+                problems.append((rel, f"{oid}: missing {miss}"))
+                continue
+            if oid in ids:
+                problems.append((rel, f"duplicate observation_id {oid}"))
+            ids.add(oid)
+            if rec["page_status"] == "PARSED" and not rec["sections"]:
+                problems.append((rel, f"{oid}: PARSED but no text"))
+            if common.EMAIL_RE.search(json.dumps([rec["sections"], rec["facts"]], ensure_ascii=False)):
+                problems.append((rel, f"{oid}: unredacted e-mail address"))
+    if (common.DATA / "fulltext").exists():
+        problems.append(("data/fulltext", "full advert text found in the public repository"))
+    summarise("fulltext", problems, f"{n} advert page records valid ({size / 1e6:.1f} MB)")
+
+
 def walk_empty_strings(obj, path="$"):
     if isinstance(obj, str) and obj.strip() == "":
         yield path
@@ -311,7 +339,7 @@ def check_append_only(base):
     checked = [("", common.ROOT, base, ["data/observations", "data/probes", "data/derived/genai_runs"])]
     vault = common.VAULT
     if vault is not None and git("rev-parse", "--verify", "HEAD", cwd=vault).returncode == 0:
-        checked.append(("vault/", vault, "HEAD", ["observations", "probes", "derived/genai_runs"]))
+        checked.append(("vault/", vault, "HEAD", ["observations", "probes", "fulltext", "derived/genai_runs"]))
     else:
         record("append_only_vault", "PASS", "vault not attached to this run; vault check not needed")
     for prefix, where, ref, paths in checked:
@@ -334,7 +362,7 @@ def main():
     started = common.utc_now_iso()
     arts = common.versioned_artefacts()
     for fn in [check_config, check_providers, check_log_headers, lambda: check_change_log(arts),
-               lambda: check_version_drift(arts), check_observations, check_probes, check_normalized,
+               lambda: check_version_drift(arts), check_observations, check_probes, check_fulltext, check_normalized,
                check_classifications, check_genai, lambda: check_append_only(args.git_base)]:
         try:
             fn()

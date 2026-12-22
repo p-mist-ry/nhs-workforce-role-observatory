@@ -7,7 +7,11 @@ Deterministic only: no GenAI. Every value is either
 Missing values are null. Nothing is guessed.
 
 Input : observations/<source>/<date>/*.jsonl (in the vault)
+        fulltext/<source>/... full advert pages, where they have been read
 Output: derived/normalized/<source>.jsonl
+        `text_coverage` says what the description is: "full" (duties and
+        person specification from the advert page), "overview" (the feed's
+        short extract) or "none". 'About us' is kept apart, never mixed in.
         One record per stored advert version, with `observed_dates`: every
         day the advert was seen with that content. Rebuilt from all
         observations on every run (not committed to git).
@@ -256,9 +260,55 @@ def decide_nation(source_scope, provider, postcode):
             "basis": [f"{c[1]}={c[0]} ({c[3]})" for c in candidates], "conflict": False}
 
 
+# ------------------------------------------------------------------ full advert pages
+WORK_SECTIONS = [("job_summary", "Job summary"), ("main_duties", "Main duties"),
+                 ("job_responsibilities", "Job responsibilities"),
+                 ("person_specification", "Person specification")]
+
+
+def load_pages(source_id):
+    """{advert id: [parsed page records, oldest first]}"""
+    pages = {}
+    for r in common.iter_advert_pages(source_id):
+        if r["page_status"] == "PARSED":
+            pages.setdefault(r["source_record_id"], []).append(r)
+    return pages
+
+
+def pick_page(pages, raw):
+    """The page read for this exact advert version, else the advert's first page."""
+    options = pages.get(raw.get("source_record_id")) or []
+    for p in options:
+        if p["content_sha256_original"] == raw.get("content_sha256_original"):
+            return p, True
+    return (options[0], False) if options else (None, None)
+
+
+def work_text(page):
+    s = page["sections"]
+    return "\n".join(f"{label}\n{s[key]}" for key, label in WORK_SECTIONS if s.get(key))
+
+
+def with_page(mapped, page):
+    """Replace the feed's short extract and thin facts with the advert page's."""
+    m, facts, used = dict(mapped), page.get("facts") or {}, ["description"]
+    m["description"] = work_text(page)
+    for fact, target, parse in [("salary", "pay_text", parse_pay),
+                                ("band", "band_text", parse_band),
+                                ("contract", "contract_text", lambda t: parse_terms(t, CONTRACT_TERMS)),
+                                ("working pattern", "working_pattern_text",
+                                 lambda t: parse_terms(t, PATTERN_TERMS))]:
+        if parse(facts.get(fact))[0] is not None:
+            m[target] = facts[fact]
+            used.append(target)
+    return m, used
+
+
 # ------------------------------------------------------------------ main transform
-def normalise(raw: dict, source_scope, provider_index) -> dict:
-    m = raw.get("mapped") or {}
+def normalise(raw: dict, source_scope, provider_index, page=None, page_exact=None) -> dict:
+    m, from_page = raw.get("mapped") or {}, []
+    if page:
+        m, from_page = with_page(m, page)
     obs = {}
     for name in ["title", "employer", "location", "staff_group_text", "description"]:
         val = common.clean_text(m.get(name))
@@ -290,6 +340,9 @@ def normalise(raw: dict, source_scope, provider_index) -> dict:
         d, ev = parse_date(m.get(src_field))
         obs[name] = field(d, "regex", src_field, ev) if d else missing(src_field)
 
+    about = common.clean_text((page or {}).get("sections", {}).get("about_us"))
+    obs["about_us"] = field(about, "source_field", "advert_page:about_us", None) if about else missing("about_us")
+
     provider = provider_index.get(common.norm_key(obs["employer"]["value"]))
     inferred = {
         "provider": ({"provider_id": provider["provider_id"], "provider_type": provider["provider_type"],
@@ -312,6 +365,10 @@ def normalise(raw: dict, source_scope, provider_index) -> dict:
         "request_url": raw.get("request_url"),
         "source_record_id": raw.get("source_record_id"),
         "content_sha256_original": raw.get("content_sha256_original"),
+        "text_coverage": "full" if page else ("overview" if obs["description"]["value"] else "none"),
+        "advert_page": ({"observation_id": page["observation_id"], "request_url": page["request_url"],
+                         "retrieved_at_utc": page["retrieved_at_utc"], "same_version_as_feed": page_exact,
+                         "fields_from_page": from_page} if page else None),
         "observed": obs,
         "inferred": inferred,
         "quality": {"missing_key_fields": [k for k in key_fields if obs[k]["value"] is None]},
@@ -327,17 +384,20 @@ def main():
     out_dir = common.DERIVED / "normalized"
     if out_dir.exists():
         shutil.rmtree(out_dir)            # rebuildable: start clean every run
-    n_in = n_out = n_seen = unresolved = 0
+    n_in = n_out = n_seen = unresolved = n_full = 0
     src_dirs = sorted(p for p in common.OBSERVATIONS.iterdir() if p.is_dir()) if common.OBSERVATIONS.exists() else []
     for src_dir in src_dirs:
         scope = sources.get(src_dir.name, {}).get("nation_scope") or []
         by_id, dates = {}, {}
+        pages = load_pages(src_dir.name)
         for f in sorted(src_dir.glob("*/*.jsonl")):          # date folders sort in time order
             for raw in common.read_jsonl(f):
                 n_in += 1
                 schema = raw.get("schema")
                 if schema == "raw_observation/1":
-                    rec = normalise(raw, scope, pindex)
+                    page, exact = pick_page(pages, raw)
+                    rec = normalise(raw, scope, pindex, page, exact)
+                    n_full += page is not None
                     by_id[rec["observation_id"]] = rec
                     dates[rec["observation_id"]] = {raw.get("observed_date")}
                     continue
@@ -364,7 +424,7 @@ def main():
         records.sort(key=lambda r: (r["observed_date"] or "", r["observation_id"]))
         n_out += common.write_jsonl(out_dir / f"{src_dir.name}.jsonl", records)
     status = ("WARN" if unresolved else "OK") if n_in else "OK_EMPTY"
-    msg = (f"{n_out} advert versions, {n_seen} repeat sightings"
+    msg = (f"{n_out} advert versions ({n_full} with full text), {n_seen} repeat sightings"
            + (f"; {unresolved} sightings could not be matched to a stored advert" if unresolved else ""))
     common.log_run(run_id, "normalize", started, status, "", n_in, n_out, msg)
     print(f"{status}: {msg}")

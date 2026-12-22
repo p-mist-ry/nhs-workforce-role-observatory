@@ -14,6 +14,7 @@ Output: data/derived/classified/rules_classification.jsonl (rebuilt)
 """
 from __future__ import annotations
 
+import multiprocessing
 import re
 from collections import defaultdict
 
@@ -178,10 +179,18 @@ def classify(cluster, fams, tasks, clinical_rx, terms, lex, settings, by_emp, ov
     role_hits = [x for x in mentions if not x["boilerplate"]]
     headline = any(cats[x["category"]]["headline"] for x in role_hits)
     candidates = sorted({r for x in role_hits for r in cats[x["category"]]["relationship_candidates"]})
-    if not mentions:
-        candidates = ["AI_NONE_OBSERVED"]
-    elif not role_hits:
-        candidates = ["AI_ORGANISATIONAL_CONTEXT"]
+    about = (cluster["canonical"]["observed"].get("about_us") or {}).get("value") or ""
+    about_sentences, about_hits = common.split_sentences(about), []
+    for term in terms:
+        for m in term["rx"].finditer(about):
+            sent = sentence_for(about_sentences, m.start())
+            stext = sent[2] if sent else about
+            if (term["exclude"] and term["exclude"].search(stext)) or \
+                    (term["require"] and not term["require"].search(stext)):
+                continue
+            about_hits.append(span(about, m, "about_us", term_id=term["id"], category=term["category"]))
+    if not role_hits:
+        candidates = ["AI_ORGANISATIONAL_CONTEXT"] if (mentions or about_hits) else ["AI_NONE_OBSERVED"]
 
     return {
         "schema": "rules_classification/1",
@@ -190,6 +199,7 @@ def classify(cluster, fams, tasks, clinical_rx, terms, lex, settings, by_emp, ov
         "record_url": cluster["canonical"].get("record_url"),
         "nation": cluster["canonical"]["inferred"]["nation"]["value"],
         "first_seen": cluster["first_seen"],
+        "text_coverage": cluster["canonical"].get("text_coverage") or "unknown",
         "role_family": family,
         "clinical_status": clinical,
         "task_categories": task_out,
@@ -199,6 +209,7 @@ def classify(cluster, fams, tasks, clinical_rx, terms, lex, settings, by_emp, ov
             "relationship_candidates": candidates,
             "categories_in_role_text": sorted({x["category"] for x in role_hits}),
             "title_ai_terms": title_ai,
+            "about_us_mentions": about_hits,     # employer text: never role content
         },
         "boilerplate_sentences_excluded": len(boiler_ranges),
         "needs_genai_review": bool(role_hits) or (family["value"] in (common.UNKNOWN, "AMBIGUOUS") and bool(desc)),
@@ -207,12 +218,28 @@ def classify(cluster, fams, tasks, clinical_rx, terms, lex, settings, by_emp, ov
     }
 
 
+PARALLEL_FROM = 2000
+_SHARED = {}
+
+
+def _classify_index(i):
+    return classify(_SHARED["clusters"][i], *_SHARED["args"])
+
+
 def run(clusters, tax, lex):
     fams, tasks, clinical_rx = compile_taxonomy(tax)
     terms = compile_lexicon(lex)
     by_emp, overall = boilerplate_counts(clusters, lex["boilerplate"]["min_sentence_chars"])
-    return [classify(c, fams, tasks, clinical_rx, terms, lex, tax["rule_settings"], by_emp, overall)
-            for c in clusters]
+    args = (fams, tasks, clinical_rx, terms, lex, tax["rule_settings"], by_emp, overall)
+    if len(clusters) < PARALLEL_FROM or "fork" not in multiprocessing.get_all_start_methods():
+        return [classify(c, *args) for c in clusters]
+    # Large archives: share the work between processor cores. Same result, same order.
+    common.version_stamp()                      # read once, before the work is shared out
+    _SHARED.update(clusters=clusters, args=args)
+    with multiprocessing.get_context("fork").Pool() as pool:
+        out = pool.map(_classify_index, range(len(clusters)), chunksize=200)
+    _SHARED.clear()
+    return out
 
 
 def load_search_matches():

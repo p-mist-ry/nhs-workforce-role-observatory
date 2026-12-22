@@ -1,7 +1,12 @@
 """Detect how advertised work is changing.
 
 All measures are about ADVERTISED DEMAND (deduplicated vacancy clusters),
-never about the workforce in post. Outputs:
+never about the workforce in post.
+
+Shares and advert-to-advert comparisons use ONLY adverts whose full text has
+been read. A short feed extract can miss AI content, so counting it as "no AI"
+would push shares down, and comparing an extract with a full advert would
+report changes that never happened. Outputs:
 
   indicators.jsonl            month x nation x role family: number of
                               clusters and share with AI content in the
@@ -48,6 +53,10 @@ def previous_months(month, n):
             y, m = y - 1, 12
         out.append(f"{y:04d}-{m:02d}")
     return out
+
+
+def full_text_only(rules):
+    return [r for r in rules if r.get("text_coverage") == "full"]
 
 
 def build_indicators(rules, min_n):
@@ -186,15 +195,16 @@ def main():
     cpath = common.DERIVED / "dedup" / "vacancy_clusters.jsonl"
     rules = list(common.read_jsonl(rpath)) if rpath.exists() else []
     clusters = {c["cluster_id"]: c for c in common.read_jsonl(cpath)} if cpath.exists() else {}
+    full = full_text_only(rules)
     min_n = int(cfg["min_adverts_per_cell"])
     out_dir = common.DERIVED / "changes"
     current_month = common.today_utc()[:7]
-    n1 = common.write_jsonl(out_dir / "indicators.jsonl", build_indicators(rules, min_n))
+    n1 = common.write_jsonl(out_dir / "indicators.jsonl", build_indicators(full, min_n))
     n2 = common.write_jsonl(out_dir / "change_signals.jsonl",
-                            build_signals(rules, min_n, int(cfg["baseline_months"]), current_month))
+                            build_signals(full, min_n, int(cfg["baseline_months"]), current_month))
     n3 = common.write_jsonl(out_dir / "term_emergence.jsonl", build_emergence(rules))
-    n4 = common.write_jsonl(out_dir / "role_change_candidates.jsonl", build_pairs(rules, clusters))
-    msg = f"indicators={n1} signals={n2} emergence={n3} pairs={n4}"
+    n4 = common.write_jsonl(out_dir / "role_change_candidates.jsonl", build_pairs(full, clusters))
+    msg = f"indicators={n1} signals={n2} emergence={n3} pairs={n4} (from {len(full)} vacancies read in full)"
     common.log_run(run_id, "detect_changes", started, "OK" if rules else "OK_EMPTY", "", len(rules), n1, msg)
     print(msg)
 

@@ -171,7 +171,9 @@ def link_adverts(ads, min_sim, gap_days):
                     # text is identical. Truncated feed extracts are not enough,
                     # because an employer's separate adverts often open alike.
                     da, db = full_text(val(a["rep"], "description")), full_text(val(b["rep"], "description"))
-                    if da and db and da == db and cd_a and cd_a == cd_b:
+                    # Posts advertised separately for different places stay separate.
+                    same_place = val(a["rep"], "location") == val(b["rep"], "location")
+                    if da and db and da == db and cd_a and cd_a == cd_b and same_place:
                         links.append((i, j, "same_source_identical_text", 1.0))
     return links
 
@@ -208,7 +210,8 @@ def cluster(records, min_sim, gap_days, priority):
             "members": [{k: v for k, v in ads[m].items() if k != "rep"} for m in members],
             "dedup_links": link_by_root.get(root, []),
             "canonical": {k: rep[k] for k in ["observation_id", "source_id", "record_url",
-                                              "observed_date", "observed", "inferred"]},
+                                              "observed_date", "observed", "inferred"]}
+                         | {"text_coverage": rep.get("text_coverage")},
             "versions": common.version_stamp(),
         })
     out.sort(key=lambda c: (c["first_seen"], c["cluster_id"]))

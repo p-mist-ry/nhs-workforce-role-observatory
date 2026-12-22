@@ -15,6 +15,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import functools
+import gzip
 import hashlib
 import json
 import os
@@ -23,7 +24,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PIPELINE_VERSION = "0.2.0"
+PIPELINE_VERSION = "0.3.0"
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config"
@@ -37,6 +38,7 @@ VAULT = Path(os.environ["OBSERVATORY_VAULT"]).resolve() if os.environ.get("OBSER
 STORE = VAULT if VAULT else DATA
 OBSERVATIONS = STORE / "observations"
 PROBES = STORE / "probes"
+FULLTEXT = STORE / "fulltext"                 # full advert text: private vault only
 DERIVED = STORE / "derived"
 PUBLIC_OBSERVATIONS = DATA / "observations"   # 2026 pilot files only; no longer written
 DASHBOARD = DATA / "dashboard"                # public results
@@ -222,8 +224,15 @@ def log_run(run_id: str, script: str, started: str, status: str, source_id: str 
 
 
 # ---------------------------------------------------------------- JSON lines
+def open_text(path: Path, mode: str):
+    """Open a text file; names ending in .gz are compressed."""
+    if path.suffix == ".gz":
+        return gzip.open(path, mode + "t", encoding="utf-8")
+    return open(path, mode, encoding="utf-8")
+
+
 def read_jsonl(path: Path):
-    with open(path, encoding="utf-8") as fh:
+    with open_text(path, "r") as fh:
         for line_no, line in enumerate(fh, 1):
             line = line.strip()
             if line:
@@ -236,13 +245,20 @@ def read_jsonl(path: Path):
 def write_jsonl(path: Path, records, exclusive: bool = False) -> int:
     """Write records. exclusive=True refuses to overwrite (append-only areas)."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    mode = "x" if exclusive else "w"
     n = 0
-    with open(path, mode, encoding="utf-8") as fh:
+    with open_text(path, "x" if exclusive else "w") as fh:
         for rec in records:
             fh.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
             n += 1
     return n
+
+
+def iter_advert_pages(source_id: str):
+    """Every stored advert page record for a source, oldest first."""
+    for f in sorted((FULLTEXT / source_id).glob("*/*.jsonl.gz")):
+        for rec in read_jsonl(f):
+            if rec.get("schema") == "advert_page/1":
+                yield rec
 
 
 def write_json(path: Path, obj) -> None:

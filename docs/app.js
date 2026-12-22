@@ -57,7 +57,7 @@ function renderStatus(s) {
       "official feed documentation has been checked and entered in config/sources.yaml.";
   } else {
     status.textContent = `Collecting from ${live.length} of ${demand.length} recruitment sources. ` +
-      `${num(s.totals.vacancy_clusters)} distinct advertised vacancies observed so far.`;
+      `${num(s.totals.vacancy_clusters)} distinct advertised vacancies observed so far, ${num(s.totals.vacancies_read_in_full || 0)} of them read in full.`;
   }
   document.getElementById("caveat").textContent = s.caveat + ` Last updated ${when(s.generated_at_utc)}.`;
 }
@@ -66,7 +66,7 @@ function renderIntervals(s) {
   const box = document.getElementById("ai-intervals");
   const data = s.ai.by_nation_all_time || {};
   const rows = NATIONS.map(n => ({ nation: n, ...(data[n] || { n: 0 }) }));
-  if (!rows.some(r => r.n)) return empty(box, "No adverts have been collected yet.");
+  if (!rows.some(r => r.n)) return empty(box, "No adverts have been read in full yet. Figures appear once full adverts have been collected.");
   const W = Math.max(320, Math.round(box.clientWidth || 720));
   const narrow = W < 560;
   const rowH = narrow ? 64 : 46, left = narrow ? 0 : 150, right = 110, top = 28;
@@ -237,10 +237,13 @@ function renderSearch(s) {
     `${day(fs.date)}: ${num(fs.any_term)} adverts matched at least one term` +
     (fs.live_adverts ? `, out of ${num(fs.live_adverts)} live NHS Jobs adverts collected that day.` : "."));
   const t = el("table", { class: "data" });
-  t.append(rowOf(el("th", {}, "Search term"), el("th", {}, "Adverts matched")));
+  t.append(rowOf(el("th", {}, "Search term"), el("th", {}, "Adverts matched"),
+    el("th", {}, "Checked in full text"), el("th", {}, "Exact term found")));
   fs.terms.forEach(x => {
     const note = x.error ? " (search failed)" : x.complete === false ? " (at least; stopped at page limit)" : "";
-    t.append(rowOf(el("td", {}, x.keyword), el("td", { class: "num" }, num(x.n_matches) + note)));
+    t.append(rowOf(el("td", {}, x.keyword), el("td", { class: "num" }, num(x.n_matches) + note),
+      el("td", { class: "num" }, num(x.n_checked)),
+      el("td", { class: "num" }, x.n_checked ? `${num(x.n_confirmed)} (${pct(x.n_confirmed / x.n_checked, 0)})` : "–")));
   });
   box.replaceChildren(intro, t);
 }
@@ -304,6 +307,7 @@ function renderQuality(s) {
   facts("quality", [
     ["Observations stored", num(s.totals.observations)],
     ["Distinct vacancies", num(s.totals.vacancy_clusters)],
+    ["Vacancies read in full", num(s.totals.vacancies_read_in_full || 0)],
     ["Cross-posted vacancies merged", num(s.totals.cross_posted_clusters)],
     ["Nation not determined", pct(q.share_nation_unknown)],
     ["Role family not determined", pct(q.share_role_family_unknown_or_ambiguous)],

@@ -11,6 +11,7 @@ dates, the matched lexicon term and the link to the advert on its source site.
 from __future__ import annotations
 
 import csv
+import re
 from collections import Counter, defaultdict
 
 import common
@@ -21,12 +22,14 @@ def load(path):
 
 
 def last_rows(csv_path, key):
+    """Latest feed-collection row per source (other steps also log a source_id)."""
     latest = {}
     if not csv_path.exists():
         return latest
     with open(csv_path, encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh):
-            latest[row.get(key)] = row
+            if row.get(key) and row.get("script") == f"collect_{row[key]}":
+                latest[row[key]] = row
     return latest
 
 
@@ -44,8 +47,16 @@ def public_pair(p, keep_text=False):
     return out
 
 
+def mentions_keyword(rec, keyword):
+    """Does the exact term appear in this advert's title or full work text?"""
+    obs = rec["observed"]
+    text = " ".join((obs.get(f) or {}).get("value") or "" for f in ("title", "description"))
+    flags = 0 if keyword.isupper() else re.I      # "AI" must match capitals
+    return bool(re.search(r"\b" + r"[\s-]+".join(map(re.escape, keyword.split())) + r"(s|es)?\b", text, flags))
+
+
 def feed_search_summary(normalized):
-    """Latest day's NHS Jobs search matches per term, against live adverts that day."""
+    """Latest day's NHS Jobs search matches per term, checked where full text is held."""
     probes = [p for f in common.iter_files(common.PROBES, "*.jsonl") for p in common.read_jsonl(f)
               if p.get("schema") == "feed_search_probe/1"]
     if not probes:
@@ -56,13 +67,18 @@ def feed_search_summary(normalized):
     live = {r.get("source_record_id") for r in normalized
             if r.get("source_id") == source and latest in (r.get("observed_dates") or [])}
     live.discard(None)
+    full = {r["source_record_id"]: r for r in normalized
+            if r.get("source_id") == source and r.get("text_coverage") == "full"}
     any_term = set()
     terms = []
     for p in sorted(today, key=lambda p: -p["n_matches"]):
         ids = set(p.get("source_record_ids") or [])
         any_term |= ids
+        checked = [full[i] for i in ids if i in full]
         terms.append({"probe_id": p["probe_id"], "keyword": p["keyword"],
                       "n_matches": len(ids), "n_matches_live": len(ids & live) if live else None,
+                      "n_checked": len(checked),
+                      "n_confirmed": sum(mentions_keyword(r, p["keyword"]) for r in checked),
                       "complete": p.get("complete"), "error": p.get("error")})
     return {"date": latest, "source_id": source, "live_adverts": len(live) or None,
             "any_term": len(any_term), "terms": terms,
@@ -100,8 +116,9 @@ def main():
         })
 
     by_nation = Counter(c["canonical"]["inferred"]["nation"]["value"] for c in clusters)
-    fam = Counter(r["role_family"]["value"] for r in rules)
-    rel = Counter(x for r in rules for x in r["ai"]["relationship_candidates"])
+    full = [r for r in rules if r.get("text_coverage") == "full"]
+    fam = Counter(r["role_family"]["value"] for r in full)
+    rel = Counter(x for r in full for x in r["ai"]["relationship_candidates"])
     ai_series = defaultdict(list)
     for i in indicators:
         if i["role_family"] == "ALL":
@@ -110,7 +127,7 @@ def main():
                 "suppressed_small_n"]})
     ai_by_nation = {}
     for nation in common.NATIONS + [common.UNKNOWN]:
-        sub = [r for r in rules if r["nation"] == nation]
+        sub = [r for r in full if r["nation"] == nation]
         k = sum(r["ai"]["headline_ai_role_content"] for r in sub)
         small = len(sub) < min_n
         ai_by_nation[nation] = {"n": len(sub), "n_ai": None if small else k,
@@ -130,16 +147,18 @@ def main():
             qa_rows = list(csv.DictReader(fh))
     last_qa_run = qa_rows[-1]["run_id"] if qa_rows else None
     last_qa = [r for r in qa_rows if r["run_id"] == last_qa_run]
-    n_rules = len(rules) or 1
+    n_rules = len(full) or 1
     summary = {
         "generated_at_utc": started,
         "versions": common.version_stamp(),
         "caveat": ("Counts are deduplicated job adverts (advertised demand). They are not "
-                   "workforce numbers, not posts filled, and not vacancy rates."),
+                   "workforce numbers, not posts filled, and not vacancy rates. AI and role measures "
+                   "use only adverts whose full text has been read."),
         "sources": sources,
         "totals": {
             "observations": n_obs,
             "vacancy_clusters": len(clusters),
+            "vacancies_read_in_full": len(full),
             "cross_posted_clusters": sum(1 for c in clusters if c["n_sources"] > 1),
             "clusters_by_nation": dict(by_nation),
         },
@@ -160,7 +179,7 @@ def main():
             "share_nation_unknown": round(by_nation.get(common.UNKNOWN, 0) / (len(clusters) or 1), 4),
             "share_role_family_unknown_or_ambiguous":
                 round((fam.get(common.UNKNOWN, 0) + fam.get("AMBIGUOUS", 0)) / n_rules, 4),
-            "title_only_refusals": sum(1 for r in rules
+            "title_only_refusals": sum(1 for r in full
                                        if r["role_family"]["reason"] == "TITLE_ONLY_EVIDENCE_INSUFFICIENT"),
             "last_qa_run_id": last_qa_run,
             "last_qa_failures": [r for r in last_qa if r["status"] == "FAIL"],

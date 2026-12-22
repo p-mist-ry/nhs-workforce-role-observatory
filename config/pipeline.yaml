@@ -1,7 +1,7 @@
 # =====================================================================
 # Pipeline settings
 # =====================================================================
-version: 0.2.0
+version: 0.3.0
 
 storage:
   # Advert content may only be stored in the private vault repository.
@@ -14,6 +14,19 @@ publish:
   # advice that publishing short quotations is permitted.
   evidence_snippets: false
 
+fulltext:
+  # Reads each live advert's own page into the PRIVATE vault, once per advert
+  # version (scripts/collect_fulltext.py). Not run unless the date below is set.
+  enabled: true
+  source_id: nhsjobs
+  # Date the project owner confirmed that relying on the text and data analysis
+  # exception (CDPA 1988 s.29A, non-commercial research) had been checked.
+  legal_basis_confirmed_on: 2026-12-22
+  allowed_hosts: [www.jobs.nhs.uk, beta.jobs.nhs.uk]
+  max_minutes: 180            # reading time per daily run; the rest carries over
+  max_pages: 4000
+  batch_size: 250             # adverts per stored file
+
 feed_search_probes:
   # Uses NHS Jobs' documented `keyword` search, which looks through the job
   # title and full advert text excluding 'About us' (API guide V1.07).
@@ -25,19 +38,20 @@ feed_search_probes:
     limit: 100
     sort: publicationDateAsc
   max_pages_per_term: 20      # 2,000 adverts per term at most
+  # Dropped on 2026-12-22: machine learning, large language model, robotic
+  # process automation. Each returned at least 2,000 adverts every day, so the
+  # search appears to match single words, not the phrase. The full-text rules
+  # in ai_lexicon.yaml still look for all three.
   terms:
     - {id: ai_acronym, keyword: "AI"}
     - {id: artificial_intelligence, keyword: "artificial intelligence"}
-    - {id: machine_learning, keyword: "machine learning"}
     - {id: generative_ai, keyword: "generative AI"}
-    - {id: large_language_model, keyword: "large language model"}
     - {id: chatgpt, keyword: "ChatGPT"}
     - {id: copilot, keyword: "Copilot"}
     - {id: ambient_voice, keyword: "ambient voice"}
     - {id: ai_scribe, keyword: "AI scribe"}
     - {id: predictive_analytics, keyword: "predictive analytics"}
     - {id: algorithm, keyword: "algorithm"}
-    - {id: robotic_process_automation, keyword: "robotic process automation"}
     - {id: automation, keyword: "automation"}
 
 dedup:

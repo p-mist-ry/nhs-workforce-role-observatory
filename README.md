@@ -442,6 +442,24 @@ it in time:
    paste the new token and click **Update secret**.
 4. On the **Actions** tab click **Daily observatory run** > **Run workflow**.
 
+### Reading full adverts
+
+The feed gives only a short extract, so `collect_fulltext.py` opens each live
+advert's own page once per advert version and keeps, **in the vault only**,
+the job summary, main duties, responsibilities, person specification, "About
+us" and key facts. The contact section is never stored. Attached documents
+(for example a PDF job description) are not read.
+
+* Adverts closing soonest are read first. Up to 180 minutes a day are spent
+  reading, one page every few seconds; the rest carries over.
+* "About us" is treated as employer text and never as evidence about a role.
+* Every vacancy is marked `text_coverage: full`, `overview` or `none`. AI
+  shares, role families, monthly trends and advert comparisons use only
+  `full`. Adverts that closed before they could be read stay `overview`, so
+  November and early December 2026 under-represent short-lived adverts.
+* If pages stop being understood (for example after a redesign) the step
+  stops, stores no text from them and logs `PARTIAL` with the reason.
+
 ### NHS Jobs search cross-check
 
 NHS Jobs' documented `keyword` search looks through the job title and the
@@ -450,8 +468,8 @@ full advert text, excluding the employer's "About us" section. Each day
 in `config/pipeline.yaml` and stores only the advert ids returned. These
 are **unverified search matches**: how the search treats multi-word terms is
 not documented, so they are shown separately on the dashboard and never
-counted in the headline AI measure. They will be checked against full
-advert text once that is collected.
+counted in the headline AI measure. Where the full advert
+has been read, the dashboard shows how many matches contain the exact term.
 
 ## Troubleshooting
 
