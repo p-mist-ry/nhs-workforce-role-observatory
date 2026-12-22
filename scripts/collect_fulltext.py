@@ -29,6 +29,7 @@ import re
 import time
 import urllib.error
 import urllib.parse
+from collections import Counter
 from html.parser import HTMLParser
 
 import collect_core as cc
@@ -157,12 +158,22 @@ def parse_page(html):
     return {"sections": sections, "facts": p.facts, "page_headings": p.headings}
 
 
-def is_understood(parsed, expected_ref):
-    """The page must show the advert we asked for and some description of the work."""
-    ref = parsed["facts"].get("reference number")
-    ref_ok = bool(ref) and ref.casefold() == expected_ref.casefold()
-    s = parsed["sections"]
-    return ref_ok and bool(s.get("main_duties") or s.get("job_responsibilities"))
+def page_problem(parsed, advert):
+    """None if the page shows the advert we asked for and describes the work, else why not.
+
+    Adverts sent to NHS Jobs from a trust's own recruitment system show the
+    trust's reference on the page, not the one in the web address. So the page
+    is recognised by either reference, or by the advert's title.
+    """
+    ref = common.norm_key(parsed["facts"].get("reference number"))
+    known = {common.norm_key(url_reference(advert["url"])), common.norm_key(advert.get("reference"))} - {""}
+    title = common.norm_key(advert.get("title"))
+    same_title = bool(title) and title in {common.norm_key(h) for h in parsed["page_headings"]}
+    if not (ref in known or same_title):
+        return "not recognised as this advert"
+    if not (parsed["sections"].get("main_duties") or parsed["sections"].get("job_responsibilities")):
+        return "no duties found"
+    return None
 
 
 def url_reference(url):
@@ -179,6 +190,8 @@ def live_adverts(source_id):
             if r.get("schema") == "raw_observation/1":
                 by_id[r["observation_id"]] = {
                     "id": r.get("source_record_id"), "url": r.get("record_url"),
+                    "title": (r.get("mapped") or {}).get("title"),
+                    "reference": cc.get_path(r.get("raw") or {}, "reference"),
                     "sha": r["content_sha256_original"], "observation_id": r["observation_id"],
                     "closing": (r.get("mapped") or {}).get("closing_date_text") or "9999"}
                 latest.append(r["observation_id"])
@@ -234,6 +247,7 @@ def run(source_id, settings, defaults, run_id, started):
     batch, n_batch = [], 0
     counts = {"PARSED": 0, "UNPARSED": 0, "GONE": 0}
     failures = consecutive = 0
+    problems = Counter()
     stop = None
 
     def flush():
@@ -254,13 +268,17 @@ def run(source_id, settings, defaults, run_id, started):
             if i:
                 time.sleep(delay)
             parsed, page_sha, status = {"sections": {}, "facts": {}, "page_headings": []}, None, None
+            problem = None
             try:
                 status, body = cc.fetch(a["url"], defaults)
                 consecutive = 0
                 html = body.decode("utf-8", errors="replace")
                 page_sha = common.sha256_text(html)
                 parsed = parse_page(html)
-                page_status = "PARSED" if is_understood(parsed, url_reference(a["url"])) else "UNPARSED"
+                problem = page_problem(parsed, a)
+                page_status = "UNPARSED" if problem else "PARSED"
+                if problem:
+                    problems[problem] += 1
             except urllib.error.HTTPError as exc:
                 if exc.code not in (404, 410):
                     failures, consecutive = failures + 1, consecutive + 1
@@ -286,7 +304,7 @@ def run(source_id, settings, defaults, run_id, started):
                 "retrieved_at_utc": common.utc_now_iso(), "request_url": a["url"], "http_status": status,
                 "source_record_id": a["id"], "feed_observation_id": a["observation_id"],
                 "content_sha256_original": a["sha"], "page_sha256": page_sha,
-                "page_status": page_status, "redactions": n_red,
+                "page_status": page_status, "problem": problem, "redactions": n_red,
                 "acknowledgement": ACKNOWLEDGEMENT, "versions": common.version_stamp(), **clean})
             if len(batch) >= batch_size:
                 flush()
@@ -301,6 +319,8 @@ def run(source_id, settings, defaults, run_id, started):
     msg = (f"{counts['PARSED']} adverts read in full, {counts['GONE']} no longer available, "
            f"{counts['UNPARSED']} not understood, {failures} failed; "
            f"{max(0, len(todo) - done)} still to read")
+    if problems:
+        msg += "; reasons not understood: " + ", ".join(f"{k} ({v})" for k, v in problems.most_common())
     if off_site:
         msg += f"; {off_site} on other sites skipped"
     if stop:

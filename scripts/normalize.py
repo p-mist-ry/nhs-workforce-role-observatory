@@ -10,8 +10,9 @@ Input : observations/<source>/<date>/*.jsonl (in the vault)
         fulltext/<source>/... full advert pages, where they have been read
 Output: derived/normalized/<source>.jsonl
         `text_coverage` says what the description is: "full" (duties and
-        person specification from the advert page), "overview" (the feed's
-        short extract) or "none". 'About us' is kept apart, never mixed in.
+        person specification from the advert page), "partial" (the page was
+        read but says little, usually pointing to attached documents),
+        "overview" (the feed's short extract) or "none". 'About us' is kept apart, never mixed in.
         One record per stored advert version, with `observed_dates`: every
         day the advert was seen with that content. Rebuilt from all
         observations on every run (not committed to git).
@@ -284,6 +285,16 @@ def pick_page(pages, raw):
     return (options[0], False) if options else (None, None)
 
 
+MIN_FULL_WORK_CHARS = 800
+
+
+def page_coverage(page):
+    """Pages that only point to attached documents are not a full description."""
+    s = page["sections"]
+    n = sum(len(s.get(k) or "") for k in ("main_duties", "job_responsibilities", "person_specification"))
+    return "full" if n >= MIN_FULL_WORK_CHARS else "partial"
+
+
 def work_text(page):
     s = page["sections"]
     return "\n".join(f"{label}\n{s[key]}" for key, label in WORK_SECTIONS if s.get(key))
@@ -365,7 +376,7 @@ def normalise(raw: dict, source_scope, provider_index, page=None, page_exact=Non
         "request_url": raw.get("request_url"),
         "source_record_id": raw.get("source_record_id"),
         "content_sha256_original": raw.get("content_sha256_original"),
-        "text_coverage": "full" if page else ("overview" if obs["description"]["value"] else "none"),
+        "text_coverage": page_coverage(page) if page else ("overview" if obs["description"]["value"] else "none"),
         "advert_page": ({"observation_id": page["observation_id"], "request_url": page["request_url"],
                          "retrieved_at_utc": page["retrieved_at_utc"], "same_version_as_feed": page_exact,
                          "fields_from_page": from_page} if page else None),
@@ -397,7 +408,7 @@ def main():
                 if schema == "raw_observation/1":
                     page, exact = pick_page(pages, raw)
                     rec = normalise(raw, scope, pindex, page, exact)
-                    n_full += page is not None
+                    n_full += rec["text_coverage"] == "full"
                     by_id[rec["observation_id"]] = rec
                     dates[rec["observation_id"]] = {raw.get("observed_date")}
                     continue

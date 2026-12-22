@@ -159,6 +159,7 @@ def main():
             "observations": n_obs,
             "vacancy_clusters": len(clusters),
             "vacancies_read_in_full": len(full),
+            "vacancies_page_too_brief": sum(1 for r in rules if r.get("text_coverage") == "partial"),
             "cross_posted_clusters": sum(1 for c in clusters if c["n_sources"] > 1),
             "clusters_by_nation": dict(by_nation),
         },

@@ -308,6 +308,7 @@ function renderQuality(s) {
     ["Observations stored", num(s.totals.observations)],
     ["Distinct vacancies", num(s.totals.vacancy_clusters)],
     ["Vacancies read in full", num(s.totals.vacancies_read_in_full || 0)],
+    ["Page too brief to use (details in attachments)", num(s.totals.vacancies_page_too_brief || 0)],
     ["Cross-posted vacancies merged", num(s.totals.cross_posted_clusters)],
     ["Nation not determined", pct(q.share_nation_unknown)],
     ["Role family not determined", pct(q.share_role_family_unknown_or_ambiguous)],

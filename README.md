@@ -453,7 +453,9 @@ us" and key facts. The contact section is never stored. Attached documents
 * Adverts closing soonest are read first. Up to 180 minutes a day are spent
   reading, one page every few seconds; the rest carries over.
 * "About us" is treated as employer text and never as evidence about a role.
-* Every vacancy is marked `text_coverage: full`, `overview` or `none`. AI
+* Every vacancy is marked `text_coverage: full`, `partial`, `overview` or
+  `none`. `partial` means the page has under 800 characters about the work,
+  usually because the detail is in attached documents. AI
   shares, role families, monthly trends and advert comparisons use only
   `full`. Adverts that closed before they could be read stay `overview`, so
   November and early December 2026 under-represent short-lived adverts.

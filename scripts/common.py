@@ -24,7 +24,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PIPELINE_VERSION = "0.3.0"
+PIPELINE_VERSION = "0.3.1"
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config"

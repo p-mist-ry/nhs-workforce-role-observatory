@@ -27,7 +27,7 @@ scribe.</p><p>NMC registration as a registered nurse is required.</p></p>
 <h3>Working pattern</h3><p> Full-time,
    Part-time </p><h3>Reference number</h3><p id="job_reference_number">{ref}</p></div>
 <div class="hide-mobile"><h2>Job description</h2><h3>Job responsibilities</h3>
-<p id="job_description_large"><p></p><ul><li>Run clinics.</li><li>Teach
+<p id="job_description_large"><p></p><ul><li>Run clinics.</li>{more}<li>Teach
 staff.</li></ul></p></div>
 <details><p id="job_description_large"><p>MOBILE COPY</p></p></details>
 <h2>Person Specification</h2><h3 id="skill_category_1">Qualifications</h3>
@@ -38,6 +38,9 @@ staff.</li></ul></p></div>
 SRC = {"source_id": "nhsjobs"}
 DEFAULTS = {"user_agent": "test", "min_seconds_between_requests": 0}
 SETTINGS = {"allowed_hosts": ["beta.jobs.nhs.uk"], "max_minutes": 5, "max_pages": 100, "batch_size": 2}
+
+
+PAGE, LONG = PAGE.replace("{more}", ""), PAGE.replace("{more}", "<li>Care for patients well.</li>" * 40)
 
 
 def feed(i, sha="v1", closing="2027-01-10", host="beta.jobs.nhs.uk"):
@@ -92,8 +95,22 @@ class TestParser(unittest.TestCase):
         self.assertEqual(p["facts"]["working pattern"], "Full-time, Part-time")
         self.assertNotIn("Secret", str(p))
         self.assertNotIn("MOBILE", str(p))
-        self.assertTrue(ft.is_understood(p, "R-1"))
-        self.assertFalse(ft.is_understood(p, "R-2"))      # a different advert's page
+
+    def test_recognises_the_right_advert(self):
+        url = "https://beta.jobs.nhs.uk/candidate/jobadvert/C9349-26-1670"
+        p = ft.parse_page(PAGE.replace("{ref}", "349-MRI-7852983"))      # the trust's own reference
+        self.assertIsNone(ft.page_problem(p, {"url": url, "title": "Clinic nurse"}))
+        self.assertIsNone(ft.page_problem(p, {"url": url, "title": "x", "reference": "349-MRI-7852983"}))
+        self.assertEqual(ft.page_problem(p, {"url": url, "title": "Porter", "reference": "zz"}),
+                         "not recognised as this advert")
+        bare = ft.parse_page("<h1>Clinic Nurse</h1><p>See attachment</p>")
+        self.assertEqual(ft.page_problem(bare, {"url": url, "title": "Clinic Nurse"}), "no duties found")
+
+    def test_page_that_only_points_to_attachments_is_partial(self):
+        page = {"sections": {"job_responsibilities": "Please see the attached job description."}}
+        self.assertEqual(normalize.page_coverage(page), "partial")
+        page["sections"]["main_duties"] = "Care for patients. " * 60
+        self.assertEqual(normalize.page_coverage(page), "full")
 
     def test_unclosed_paragraph_does_not_swallow_the_page(self):
         p = ft.parse_page('<div><p id="job_description"><p>Duties here</div><h2>Employer contact details</h2>'
@@ -160,7 +177,7 @@ class TestReading(Base):
 class TestThroughPipeline(Base):
     def test_full_text_drives_analysis_and_about_us_does_not(self):
         self.store(feed(1), feed(2))
-        self.read(lambda u, d: (200, PAGE.replace("{ref}", "R-1").encode()), max_pages=1)
+        self.read(lambda u, d: (200, LONG.replace("{ref}", "R-1").encode()), max_pages=1)
         normalize.main()
         recs = {r["source_record_id"]: r for r in common.read_jsonl(self.base / "derived/normalized/nhsjobs.jsonl")}
         r1 = recs["1"]
