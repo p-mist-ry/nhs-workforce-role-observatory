@@ -2,9 +2,9 @@
   "ai": {
     "by_nation_all_time": {
       "England": {
-        "n": 152,
-        "n_ai": 7,
-        "share": 0.0461,
+        "n": 2352,
+        "n_ai": 64,
+        "share": 0.0272,
         "suppressed_small_n": false
       },
       "Northern Ireland": {
@@ -14,208 +14,78 @@
         "suppressed_small_n": true
       },
       "Scotland": {
-        "n": 0,
+        "n": 5,
         "n_ai": null,
         "share": null,
         "suppressed_small_n": true
       },
       "UNKNOWN": {
-        "n": 4,
-        "n_ai": null,
-        "share": null,
-        "suppressed_small_n": true
+        "n": 68,
+        "n_ai": 1,
+        "share": 0.0147,
+        "suppressed_small_n": false
       },
       "Wales": {
-        "n": 3,
-        "n_ai": null,
-        "share": null,
-        "suppressed_small_n": true
+        "n": 134,
+        "n_ai": 0,
+        "share": 0.0,
+        "suppressed_small_n": false
       }
     },
     "change_signals": [],
     "evidence_snippets_published": false,
     "feed_search": {
-      "any_term": 5664,
-      "date": "2026-12-22",
-      "live_adverts": 12847,
+      "any_term": 2209,
+      "date": "2026-12-23",
+      "live_adverts": 12849,
       "source_id": "nhsjobs",
       "terms": [
         {
-          "complete": false,
-          "error": null,
-          "keyword": "machine learning",
-          "n_checked": 64,
-          "n_confirmed": 0,
-          "n_matches": 2000,
-          "n_matches_live": 2000,
-          "probe_id": "machine_learning"
-        },
-        {
-          "complete": false,
-          "error": null,
-          "keyword": "large language model",
-          "n_checked": 34,
-          "n_confirmed": 0,
-          "n_matches": 2000,
-          "n_matches_live": 2000,
-          "probe_id": "large_language_model"
-        },
-        {
-          "complete": false,
-          "error": null,
-          "keyword": "robotic process automation",
-          "n_checked": 62,
-          "n_confirmed": 0,
-          "n_matches": 2000,
-          "n_matches_live": 2000,
-          "probe_id": "robotic_process_automation"
-        },
-        {
           "complete": true,
           "error": null,
           "keyword": "generative AI",
-          "n_checked": 10,
-          "n_confirmed": 0,
-          "n_matches": 954,
-          "n_matches_live": 954,
-          "probe_id": "generative_ai"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "generative AI",
-          "n_checked": 10,
-          "n_confirmed": 0,
-          "n_matches": 945,
-          "n_matches_live": 945,
-          "probe_id": "generative_ai"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "generative AI",
-          "n_checked": 10,
-          "n_confirmed": 0,
-          "n_matches": 915,
-          "n_matches_live": 915,
+          "n_checked": 219,
+          "n_confirmed": 1,
+          "n_matches": 967,
+          "n_matches_live": 967,
           "probe_id": "generative_ai"
         },
         {
           "complete": true,
           "error": null,
           "keyword": "predictive analytics",
-          "n_checked": 8,
+          "n_checked": 159,
           "n_confirmed": 0,
-          "n_matches": 880,
-          "n_matches_live": 880,
-          "probe_id": "predictive_analytics"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "predictive analytics",
-          "n_checked": 8,
-          "n_confirmed": 0,
-          "n_matches": 876,
-          "n_matches_live": 876,
-          "probe_id": "predictive_analytics"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "predictive analytics",
-          "n_checked": 8,
-          "n_confirmed": 0,
-          "n_matches": 837,
-          "n_matches_live": 837,
+          "n_matches": 873,
+          "n_matches_live": 873,
           "probe_id": "predictive_analytics"
         },
         {
           "complete": true,
           "error": null,
           "keyword": "AI scribe",
-          "n_checked": 7,
+          "n_checked": 153,
           "n_confirmed": 0,
-          "n_matches": 562,
-          "n_matches_live": 562,
-          "probe_id": "ai_scribe"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "AI scribe",
-          "n_checked": 7,
-          "n_confirmed": 0,
-          "n_matches": 559,
-          "n_matches_live": 559,
+          "n_matches": 560,
+          "n_matches_live": 560,
           "probe_id": "ai_scribe"
         },
         {
           "complete": true,
           "error": null,
           "keyword": "AI",
-          "n_checked": 7,
-          "n_confirmed": 7,
-          "n_matches": 557,
-          "n_matches_live": 557,
-          "probe_id": "ai_acronym"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "AI",
-          "n_checked": 7,
-          "n_confirmed": 7,
-          "n_matches": 554,
-          "n_matches_live": 554,
-          "probe_id": "ai_acronym"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "AI scribe",
-          "n_checked": 7,
-          "n_confirmed": 0,
-          "n_matches": 540,
-          "n_matches_live": 540,
-          "probe_id": "ai_scribe"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "AI",
-          "n_checked": 7,
-          "n_confirmed": 7,
-          "n_matches": 535,
-          "n_matches_live": 535,
+          "n_checked": 151,
+          "n_confirmed": 150,
+          "n_matches": 556,
+          "n_matches_live": 556,
           "probe_id": "ai_acronym"
         },
         {
           "complete": true,
           "error": null,
           "keyword": "artificial intelligence",
-          "n_checked": 6,
-          "n_confirmed": 3,
-          "n_matches": 442,
-          "n_matches_live": 442,
-          "probe_id": "artificial_intelligence"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "artificial intelligence",
-          "n_checked": 6,
-          "n_confirmed": 3,
-          "n_matches": 436,
-          "n_matches_live": 436,
-          "probe_id": "artificial_intelligence"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "artificial intelligence",
-          "n_checked": 6,
-          "n_confirmed": 3,
+          "n_checked": 118,
+          "n_confirmed": 71,
           "n_matches": 421,
           "n_matches_live": 421,
           "probe_id": "artificial_intelligence"
@@ -224,141 +94,41 @@
           "complete": true,
           "error": null,
           "keyword": "ambient voice",
-          "n_checked": 2,
+          "n_checked": 87,
           "n_confirmed": 0,
-          "n_matches": 364,
-          "n_matches_live": 364,
-          "probe_id": "ambient_voice"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "ambient voice",
-          "n_checked": 2,
-          "n_confirmed": 0,
-          "n_matches": 363,
-          "n_matches_live": 363,
-          "probe_id": "ambient_voice"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "ambient voice",
-          "n_checked": 2,
-          "n_confirmed": 0,
-          "n_matches": 356,
-          "n_matches_live": 356,
+          "n_matches": 371,
+          "n_matches_live": 371,
           "probe_id": "ambient_voice"
         },
         {
           "complete": true,
           "error": null,
           "keyword": "automation",
-          "n_checked": 0,
-          "n_confirmed": 0,
-          "n_matches": 161,
-          "n_matches_live": 161,
+          "n_checked": 24,
+          "n_confirmed": 13,
+          "n_matches": 156,
+          "n_matches_live": 156,
           "probe_id": "automation"
         },
         {
           "complete": true,
           "error": null,
-          "keyword": "automation",
-          "n_checked": 0,
-          "n_confirmed": 0,
-          "n_matches": 160,
-          "n_matches_live": 160,
-          "probe_id": "automation"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "automation",
-          "n_checked": 0,
-          "n_confirmed": 0,
-          "n_matches": 157,
-          "n_matches_live": 157,
-          "probe_id": "automation"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "algorithm",
+          "keyword": "Copilot",
           "n_checked": 0,
           "n_confirmed": 0,
           "n_matches": 10,
           "n_matches_live": 10,
-          "probe_id": "algorithm"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "Copilot",
-          "n_checked": 0,
-          "n_confirmed": 0,
-          "n_matches": 9,
-          "n_matches_live": 9,
-          "probe_id": "copilot"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "Copilot",
-          "n_checked": 0,
-          "n_confirmed": 0,
-          "n_matches": 9,
-          "n_matches_live": 9,
-          "probe_id": "copilot"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "Copilot",
-          "n_checked": 0,
-          "n_confirmed": 0,
-          "n_matches": 9,
-          "n_matches_live": 9,
           "probe_id": "copilot"
         },
         {
           "complete": true,
           "error": null,
           "keyword": "algorithm",
-          "n_checked": 0,
-          "n_confirmed": 0,
+          "n_checked": 3,
+          "n_confirmed": 3,
           "n_matches": 8,
           "n_matches_live": 8,
           "probe_id": "algorithm"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "algorithm",
-          "n_checked": 0,
-          "n_confirmed": 0,
-          "n_matches": 8,
-          "n_matches_live": 8,
-          "probe_id": "algorithm"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "ChatGPT",
-          "n_checked": 0,
-          "n_confirmed": 0,
-          "n_matches": 0,
-          "n_matches_live": 0,
-          "probe_id": "chatgpt"
-        },
-        {
-          "complete": true,
-          "error": null,
-          "keyword": "ChatGPT",
-          "n_checked": 0,
-          "n_confirmed": 0,
-          "n_matches": 0,
-          "n_matches_live": 0,
-          "probe_id": "chatgpt"
         },
         {
           "complete": true,
@@ -377,38 +147,56 @@
     "monthly_series": {
       "ALL": [
         {
-          "ci95_high": 0.165,
-          "ci95_low": 0.0138,
+          "ci95_high": 0.0385,
+          "ci95_low": 0.0082,
           "month": "2026-11",
-          "n_vacancy_clusters": 40,
-          "share_ai_role_content": 0.05,
+          "n_vacancy_clusters": 335,
+          "share_ai_role_content": 0.0179,
           "suppressed_small_n": false
         },
         {
-          "ci95_high": 0.0946,
-          "ci95_low": 0.0181,
+          "ci95_high": 0.0346,
+          "ci95_low": 0.021,
           "month": "2026-12",
-          "n_vacancy_clusters": 119,
-          "share_ai_role_content": 0.042,
+          "n_vacancy_clusters": 2224,
+          "share_ai_role_content": 0.027,
           "suppressed_small_n": false
         }
       ],
       "England": [
         {
-          "ci95_high": 0.1689,
-          "ci95_low": 0.0142,
+          "ci95_high": 0.0358,
+          "ci95_low": 0.0067,
           "month": "2026-11",
-          "n_vacancy_clusters": 39,
-          "share_ai_role_content": 0.0513,
+          "n_vacancy_clusters": 322,
+          "share_ai_role_content": 0.0155,
           "suppressed_small_n": false
         },
         {
-          "ci95_high": 0.0994,
-          "ci95_low": 0.019,
+          "ci95_high": 0.0373,
+          "ci95_low": 0.0226,
           "month": "2026-12",
-          "n_vacancy_clusters": 113,
-          "share_ai_role_content": 0.0442,
+          "n_vacancy_clusters": 2030,
+          "share_ai_role_content": 0.0291,
           "suppressed_small_n": false
+        }
+      ],
+      "Scotland": [
+        {
+          "ci95_high": null,
+          "ci95_low": null,
+          "month": "2026-11",
+          "n_vacancy_clusters": 3,
+          "share_ai_role_content": null,
+          "suppressed_small_n": true
+        },
+        {
+          "ci95_high": null,
+          "ci95_low": null,
+          "month": "2026-12",
+          "n_vacancy_clusters": 2,
+          "share_ai_role_content": null,
+          "suppressed_small_n": true
         }
       ],
       "UNKNOWN": [
@@ -416,53 +204,75 @@
           "ci95_high": null,
           "ci95_low": null,
           "month": "2026-11",
-          "n_vacancy_clusters": 1,
+          "n_vacancy_clusters": 4,
           "share_ai_role_content": null,
           "suppressed_small_n": true
         },
         {
-          "ci95_high": null,
-          "ci95_low": null,
+          "ci95_high": 0.0833,
+          "ci95_low": 0.0028,
           "month": "2026-12",
-          "n_vacancy_clusters": 3,
-          "share_ai_role_content": null,
-          "suppressed_small_n": true
+          "n_vacancy_clusters": 64,
+          "share_ai_role_content": 0.0156,
+          "suppressed_small_n": false
         }
       ],
       "Wales": [
         {
           "ci95_high": null,
           "ci95_low": null,
-          "month": "2026-12",
-          "n_vacancy_clusters": 3,
+          "month": "2026-11",
+          "n_vacancy_clusters": 6,
           "share_ai_role_content": null,
           "suppressed_small_n": true
+        },
+        {
+          "ci95_high": 0.0291,
+          "ci95_low": 0.0,
+          "month": "2026-12",
+          "n_vacancy_clusters": 128,
+          "share_ai_role_content": 0.0,
+          "suppressed_small_n": false
         }
       ]
     },
     "relationship_candidates_rules": {
-      "AI_NONE_OBSERVED": 145,
-      "AI_ORGANISATIONAL_CONTEXT": 7
+      "AI_BUILD": 23,
+      "AI_DATA_FOUNDATION": 3,
+      "AI_NONE_OBSERVED": 2285,
+      "AI_ORGANISATIONAL_CONTEXT": 182,
+      "AI_SUPPORTED_TASK": 14,
+      "AI_USE": 1
     },
     "role_change_examples": [],
     "term_emergence": [
       {
         "category": "generic_ai",
         "evidence": "AI",
-        "first_cluster_id": "vc_0d952bfd2fcec8f3",
+        "first_cluster_id": "vc_43620940a8fd8460",
         "first_month": "2026-11",
         "nation": "ALL",
-        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9151-26-00054",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/U0024-26-0025",
         "schema": "term_emergence/1",
         "term_id": "ai_acronym"
       },
       {
         "category": "generic_ai",
         "evidence": "AI",
-        "first_cluster_id": "vc_0d952bfd2fcec8f3",
+        "first_cluster_id": "vc_43620940a8fd8460",
         "first_month": "2026-11",
         "nation": "England",
-        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9151-26-00054",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/U0024-26-0025",
+        "schema": "term_emergence/1",
+        "term_id": "ai_acronym"
+      },
+      {
+        "category": "generic_ai",
+        "evidence": "AI",
+        "first_cluster_id": "vc_27480c8ea9f88e0a",
+        "first_month": "2026-11",
+        "nation": "Scotland",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/U0040-26-0028",
         "schema": "term_emergence/1",
         "term_id": "ai_acronym"
       },
@@ -477,6 +287,26 @@
         "term_id": "ai_acronym"
       },
       {
+        "category": "decision_support",
+        "evidence": "AI-powered",
+        "first_cluster_id": "vc_27480c8ea9f88e0a",
+        "first_month": "2026-11",
+        "nation": "ALL",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/U0040-26-0028",
+        "schema": "term_emergence/1",
+        "term_id": "ai_assisted"
+      },
+      {
+        "category": "decision_support",
+        "evidence": "AI-powered",
+        "first_cluster_id": "vc_27480c8ea9f88e0a",
+        "first_month": "2026-11",
+        "nation": "Scotland",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/U0040-26-0028",
+        "schema": "term_emergence/1",
+        "term_id": "ai_assisted"
+      },
+      {
         "category": "generic_ai",
         "evidence": "artificial intelligence",
         "first_cluster_id": "vc_544c9b52feae9314",
@@ -581,20 +411,150 @@
         "evidence": "AI-enabled",
         "first_cluster_id": "vc_2580306feafd6472",
         "first_month": "2026-12",
-        "nation": "ALL",
+        "nation": "England",
         "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/U0103-26-00005",
         "schema": "term_emergence/1",
         "term_id": "ai_assisted"
       },
       {
+        "category": "automation",
+        "evidence": "automation",
+        "first_cluster_id": "vc_e8a3ec4d6ee5bebb",
+        "first_month": "2026-12",
+        "nation": "UNKNOWN",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9223-26-00071",
+        "schema": "term_emergence/1",
+        "term_id": "automation_generic"
+      },
+      {
         "category": "decision_support",
-        "evidence": "AI-enabled",
-        "first_cluster_id": "vc_2580306feafd6472",
+        "evidence": "decision support tools",
+        "first_cluster_id": "vc_babf22b40afb228d",
+        "first_month": "2026-12",
+        "nation": "ALL",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/A0700-26-00003",
+        "schema": "term_emergence/1",
+        "term_id": "clinical_decision_support"
+      },
+      {
+        "category": "decision_support",
+        "evidence": "decision support tools",
+        "first_cluster_id": "vc_babf22b40afb228d",
         "first_month": "2026-12",
         "nation": "England",
-        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/U0103-26-00005",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/A0700-26-00003",
         "schema": "term_emergence/1",
-        "term_id": "ai_assisted"
+        "term_id": "clinical_decision_support"
+      },
+      {
+        "category": "speech_recognition",
+        "evidence": "digital dictation",
+        "first_cluster_id": "vc_2262377d09cc812b",
+        "first_month": "2026-12",
+        "nation": "ALL",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9318-26-00094",
+        "schema": "term_emergence/1",
+        "term_id": "digital_dictation"
+      },
+      {
+        "category": "speech_recognition",
+        "evidence": "digital dictation",
+        "first_cluster_id": "vc_2262377d09cc812b",
+        "first_month": "2026-12",
+        "nation": "England",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9318-26-00094",
+        "schema": "term_emergence/1",
+        "term_id": "digital_dictation"
+      },
+      {
+        "category": "speech_recognition",
+        "evidence": "Digital Dictation",
+        "first_cluster_id": "vc_d7c074c1791ef8df",
+        "first_month": "2026-12",
+        "nation": "UNKNOWN",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9224-26-00044",
+        "schema": "term_emergence/1",
+        "term_id": "digital_dictation"
+      },
+      {
+        "category": "speech_recognition",
+        "evidence": "digital dictation",
+        "first_cluster_id": "vc_a92abe391766b129",
+        "first_month": "2026-12",
+        "nation": "Wales",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/H9050-26-00312",
+        "schema": "term_emergence/1",
+        "term_id": "digital_dictation"
+      },
+      {
+        "category": "digital_skills",
+        "evidence": "digital skills",
+        "first_cluster_id": "vc_2bfebfaf4ff9e945",
+        "first_month": "2026-12",
+        "nation": "ALL",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/U0009-26-00005",
+        "schema": "term_emergence/1",
+        "term_id": "digital_literacy"
+      },
+      {
+        "category": "digital_skills",
+        "evidence": "digital skills",
+        "first_cluster_id": "vc_2bfebfaf4ff9e945",
+        "first_month": "2026-12",
+        "nation": "England",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/U0009-26-00005",
+        "schema": "term_emergence/1",
+        "term_id": "digital_literacy"
+      },
+      {
+        "category": "digital_skills",
+        "evidence": "Digital Literacy",
+        "first_cluster_id": "vc_1e4b46cbd275ce58",
+        "first_month": "2026-12",
+        "nation": "Wales",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9020-26-00014",
+        "schema": "term_emergence/1",
+        "term_id": "digital_literacy"
+      },
+      {
+        "category": "generative_ai",
+        "evidence": "generative AI",
+        "first_cluster_id": "vc_14f5038e887f41bc",
+        "first_month": "2026-12",
+        "nation": "ALL",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/B9826-PCNG-6616",
+        "schema": "term_emergence/1",
+        "term_id": "generative_ai"
+      },
+      {
+        "category": "generative_ai",
+        "evidence": "generative AI",
+        "first_cluster_id": "vc_14f5038e887f41bc",
+        "first_month": "2026-12",
+        "nation": "England",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/B9826-PCNG-6616",
+        "schema": "term_emergence/1",
+        "term_id": "generative_ai"
+      },
+      {
+        "category": "speech_recognition",
+        "evidence": "voice recognition",
+        "first_cluster_id": "vc_2262377d09cc812b",
+        "first_month": "2026-12",
+        "nation": "ALL",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9318-26-00094",
+        "schema": "term_emergence/1",
+        "term_id": "speech_recognition"
+      },
+      {
+        "category": "speech_recognition",
+        "evidence": "voice recognition",
+        "first_cluster_id": "vc_2262377d09cc812b",
+        "first_month": "2026-12",
+        "nation": "England",
+        "record_url": "https://beta.jobs.nhs.uk/candidate/jobadvert/C9318-26-00094",
+        "schema": "term_emergence/1",
+        "term_id": "speech_recognition"
       }
     ]
   },
@@ -603,39 +563,41 @@
     "by_status": {},
     "records": 0
   },
-  "generated_at_utc": "2026-12-22T17:10:08Z",
+  "generated_at_utc": "2026-12-23T15:37:51Z",
   "quality": {
     "last_qa_checks": 13,
     "last_qa_failures": [],
-    "last_qa_run_id": "20261222T171004Z_51114140901_validate",
-    "share_nation_unknown": 0.0237,
-    "share_role_family_unknown_or_ambiguous": 0.2704,
-    "title_only_refusals": 4
+    "last_qa_run_id": "20261223T153747Z_51331604823_validate",
+    "share_nation_unknown": 0.0236,
+    "share_role_family_unknown_or_ambiguous": 0.2685,
+    "title_only_refusals": 37
   },
   "role_families": {
-    "AMBIGUOUS": 6,
-    "UNKNOWN": 37,
-    "administration_clerical": 12,
-    "allied_health": 19,
-    "care_navigation_social_prescribing": 1,
-    "clinical_support": 4,
-    "digital_data_technology": 1,
-    "estates_facilities": 18,
-    "healthcare_science": 2,
-    "management_corporate": 4,
-    "medical_dental": 20,
-    "nursing_midwifery": 18,
-    "pharmacy": 3,
-    "psychological_professions": 6,
-    "research_education": 3,
-    "social_work_social_care": 5
+    "AMBIGUOUS": 198,
+    "UNKNOWN": 489,
+    "administration_clerical": 155,
+    "allied_health": 315,
+    "ambulance_urgent_access": 8,
+    "care_navigation_social_prescribing": 20,
+    "clinical_support": 86,
+    "digital_data_technology": 26,
+    "estates_facilities": 165,
+    "healthcare_science": 39,
+    "management_corporate": 117,
+    "medical_associate_professions": 1,
+    "medical_dental": 261,
+    "nursing_midwifery": 478,
+    "pharmacy": 86,
+    "psychological_professions": 67,
+    "research_education": 23,
+    "social_work_social_care": 25
   },
   "sources": [
     {
       "enabled": true,
       "endpoint_configured": true,
-      "last_message": "129 pages; 87 new or changed adverts, 12667 seen again",
-      "last_run_utc": "2026-12-22T16:56:15Z",
+      "last_message": "130 pages; 984 new or changed adverts, 11865 seen again",
+      "last_run_utc": "2026-12-23T12:33:51Z",
       "last_status": "OK",
       "name": "NHS Jobs (England and Wales)",
       "nation_scope": [
@@ -649,7 +611,7 @@
       "enabled": false,
       "endpoint_configured": false,
       "last_message": "NOT COLLECTED (safe stop): enabled is not true; endpoint is not filled in; documentation_url is not filled in; terms_url is not filled in; terms_reviewed_on is not filled in; format is not filled in; field_map.title is not mapped; field_map.url is not mapped",
-      "last_run_utc": "2026-12-22T16:56:15Z",
+      "last_run_utc": "2026-12-23T12:33:51Z",
       "last_status": "BLOCKED_NOT_CONFIGURED",
       "name": "NHS Scotland National Recruitment Portal",
       "nation_scope": [
@@ -662,7 +624,7 @@
       "enabled": false,
       "endpoint_configured": false,
       "last_message": "NOT COLLECTED (safe stop): enabled is not true; endpoint is not filled in; documentation_url is not filled in; terms_url is not filled in; terms_reviewed_on is not filled in; format is not filled in; field_map.title is not mapped; field_map.url is not mapped",
-      "last_run_utc": "2026-12-22T16:56:15Z",
+      "last_run_utc": "2026-12-23T12:33:51Z",
       "last_status": "BLOCKED_NOT_CONFIGURED",
       "name": "HSC Recruit / jobs.hscni.net (Northern Ireland)",
       "nation_scope": [
@@ -781,22 +743,22 @@
   ],
   "totals": {
     "clusters_by_nation": {
-      "England": 30485,
+      "England": 31263,
       "Northern Ireland": 2,
       "Scotland": 138,
-      "UNKNOWN": 772,
-      "Wales": 1179
+      "UNKNOWN": 789,
+      "Wales": 1211
     },
     "cross_posted_clusters": 0,
-    "observations": 306796,
-    "vacancies_page_too_brief": 0,
-    "vacancies_read_in_full": 159,
-    "vacancy_clusters": 32576
+    "observations": 319645,
+    "vacancies_page_too_brief": 12,
+    "vacancies_read_in_full": 2559,
+    "vacancy_clusters": 33403
   },
   "versions": {
     "ai_lexicon": "0.1.0",
     "code": "0.3.1",
-    "git_sha": "70d138a72a2c463ecfd060174e986be933624827",
+    "git_sha": "173bd565bad35c33282a5dc56b9e4290fcafc8aa",
     "pipeline_config": "0.3.0",
     "prompt_change_detection": "0.1.0",
     "prompt_classification": "0.1.0",
