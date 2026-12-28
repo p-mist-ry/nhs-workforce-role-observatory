@@ -35,79 +35,79 @@
     "change_signals": [],
     "evidence_snippets_published": false,
     "feed_search": {
-      "any_term": 2236,
-      "date": "2026-12-27",
-      "live_adverts": 12975,
+      "any_term": 2179,
+      "date": "2026-12-28",
+      "live_adverts": 12662,
       "source_id": "nhsjobs",
       "terms": [
         {
           "complete": true,
           "error": null,
           "keyword": "generative AI",
-          "n_checked": 342,
+          "n_checked": 316,
           "n_confirmed": 4,
-          "n_matches": 980,
-          "n_matches_live": 980,
+          "n_matches": 950,
+          "n_matches_live": 950,
           "probe_id": "generative_ai"
         },
         {
           "complete": true,
           "error": null,
           "keyword": "predictive analytics",
-          "n_checked": 254,
+          "n_checked": 235,
           "n_confirmed": 0,
-          "n_matches": 899,
-          "n_matches_live": 899,
+          "n_matches": 880,
+          "n_matches_live": 880,
           "probe_id": "predictive_analytics"
         },
         {
           "complete": true,
           "error": null,
           "keyword": "AI scribe",
-          "n_checked": 215,
+          "n_checked": 197,
           "n_confirmed": 1,
-          "n_matches": 568,
-          "n_matches_live": 568,
+          "n_matches": 546,
+          "n_matches_live": 546,
           "probe_id": "ai_scribe"
         },
         {
           "complete": true,
           "error": null,
           "keyword": "AI",
-          "n_checked": 214,
-          "n_confirmed": 214,
-          "n_matches": 564,
-          "n_matches_live": 564,
+          "n_checked": 196,
+          "n_confirmed": 196,
+          "n_matches": 542,
+          "n_matches_live": 542,
           "probe_id": "ai_acronym"
         },
         {
           "complete": true,
           "error": null,
           "keyword": "artificial intelligence",
-          "n_checked": 145,
-          "n_confirmed": 83,
-          "n_matches": 425,
-          "n_matches_live": 425,
+          "n_checked": 127,
+          "n_confirmed": 69,
+          "n_matches": 405,
+          "n_matches_live": 405,
           "probe_id": "artificial_intelligence"
         },
         {
           "complete": true,
           "error": null,
           "keyword": "ambient voice",
-          "n_checked": 134,
+          "n_checked": 123,
           "n_confirmed": 1,
-          "n_matches": 376,
-          "n_matches_live": 376,
+          "n_matches": 364,
+          "n_matches_live": 364,
           "probe_id": "ambient_voice"
         },
         {
           "complete": true,
           "error": null,
           "keyword": "automation",
-          "n_checked": 65,
-          "n_confirmed": 19,
-          "n_matches": 163,
-          "n_matches_live": 163,
+          "n_checked": 62,
+          "n_confirmed": 17,
+          "n_matches": 160,
+          "n_matches_live": 160,
           "probe_id": "automation"
         },
         {
@@ -757,11 +757,11 @@
     "by_status": {},
     "records": 0
   },
-  "generated_at_utc": "2026-12-27T12:05:36Z",
+  "generated_at_utc": "2026-12-28T14:40:39Z",
   "quality": {
     "last_qa_checks": 13,
     "last_qa_failures": [],
-    "last_qa_run_id": "20261227T120532Z_52104324124_validate",
+    "last_qa_run_id": "20261228T144035Z_52315298811_validate",
     "share_nation_unknown": 0.0233,
     "share_role_family_unknown_or_ambiguous": 0.2648,
     "title_only_refusals": 63
@@ -790,8 +790,8 @@
     {
       "enabled": true,
       "endpoint_configured": true,
-      "last_message": "131 pages; 1 new or changed adverts, 12974 seen again",
-      "last_run_utc": "2026-12-27T12:00:57Z",
+      "last_message": "128 pages; 3 new or changed adverts, 12659 seen again",
+      "last_run_utc": "2026-12-28T14:36:15Z",
       "last_status": "OK",
       "name": "NHS Jobs (England and Wales)",
       "nation_scope": [
@@ -805,7 +805,7 @@
       "enabled": false,
       "endpoint_configured": false,
       "last_message": "NOT COLLECTED (safe stop): enabled is not true; endpoint is not filled in; documentation_url is not filled in; terms_url is not filled in; terms_reviewed_on is not filled in; format is not filled in; field_map.title is not mapped; field_map.url is not mapped",
-      "last_run_utc": "2026-12-27T12:00:57Z",
+      "last_run_utc": "2026-12-28T14:36:15Z",
       "last_status": "BLOCKED_NOT_CONFIGURED",
       "name": "NHS Scotland National Recruitment Portal",
       "nation_scope": [
@@ -818,7 +818,7 @@
       "enabled": false,
       "endpoint_configured": false,
       "last_message": "NOT COLLECTED (safe stop): enabled is not true; endpoint is not filled in; documentation_url is not filled in; terms_url is not filled in; terms_reviewed_on is not filled in; format is not filled in; field_map.title is not mapped; field_map.url is not mapped",
-      "last_run_utc": "2026-12-27T12:00:57Z",
+      "last_run_utc": "2026-12-28T14:36:15Z",
       "last_status": "BLOCKED_NOT_CONFIGURED",
       "name": "HSC Recruit / jobs.hscni.net (Northern Ireland)",
       "nation_scope": [
@@ -937,22 +937,22 @@
   ],
   "totals": {
     "clusters_by_nation": {
-      "England": 32738,
+      "England": 32740,
       "Northern Ireland": 2,
       "Scotland": 148,
       "UNKNOWN": 816,
       "Wales": 1259
     },
     "cross_posted_clusters": 0,
-    "observations": 372122,
+    "observations": 384784,
     "vacancies_page_too_brief": 28,
     "vacancies_read_in_full": 5090,
-    "vacancy_clusters": 34963
+    "vacancy_clusters": 34965
   },
   "versions": {
     "ai_lexicon": "0.1.0",
     "code": "0.3.1",
-    "git_sha": "ec9d27aae1cd5c7fb0453878d4c46524165d469d",
+    "git_sha": "a424b55762c8467a972c340f5c1c64e88171bada",
     "pipeline_config": "0.3.0",
     "prompt_change_detection": "0.1.0",
     "prompt_classification": "0.1.0",
